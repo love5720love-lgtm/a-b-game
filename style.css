@@ -1,0 +1,118 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f0f0;
+    margin: 0;
+}
+
+.game-container {
+    text-align: center;
+    background-color: #fff;
+    padding: 20px 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: #333;
+}
+
+.mode-selection, .length-selection, .duo-setup, .main-game-play {
+    margin: 20px 0;
+}
+
+#game-mode, #num-length, #next-button, #start-button, #duo-answer-input, #duo-answer-submit, #guess-input, #guess-button {
+    padding: 8px;
+    font-size: 1.1em;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#next-button, #start-button, #guess-button, #duo-answer-submit {
+    cursor: pointer;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    margin-left: 10px;
+    transition: background-color 0.3s;
+}
+
+#next-button:hover, #start-button:hover, #guess-button:hover, #duo-answer-submit:hover {
+    background-color: #0056b3;
+}
+
+#guess-input, #duo-answer-input {
+    width: 150px;
+    text-align: center;
+}
+
+.error-message {
+    color: #d9534f;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.history-area {
+    margin-top: 20px;
+    text-align: left;
+}
+
+#guess-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+#guess-list li {
+    background-color: #e9ecef;
+    padding: 8px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* 新增：數字提示面板樣式 */
+.number-pad {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.number-pad-item {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 5px;
+    font-size: 1.1em;
+    font-weight: bold;
+    border-radius: 50%;
+    background-color: #e9ecef;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.number-pad-item:hover {
+    transform: scale(1.1);
+}
+
+/* 數字狀態樣式 */
+.number-pad-item.known-good {
+    background-color: #28a745;
+    color: white;
+    border-color: #28a745;
+}
+
+.number-pad-item.known-bad {
+    background-color: #dc3545;
+    color: white;
+    border-color: #dc3545;
+    text-decoration: line-through;
+    opacity: 0.5;
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>幾A幾B</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>幾A幾B猜數字</h1>
+
+        <div id="mode-selection" class="mode-selection">
+            <h2>選擇遊戲模式</h2>
+            <select id="game-mode">
+                <option value="single">單人模式 (電腦出題)</option>
+                <option value="duo">雙人模式 (玩家出題)</option>
+            </select>
+            <button id="next-button">下一步</button>
+        </div>
+
+        <div id="length-selection" class="length-selection" style="display: none;">
+            <h2>選擇數字長度</h2>
+            <select id="num-length">
+                <option value="3">3 位數</option>
+                <option value="4" selected>4 位數</option>
+                <option value="5">5 位數</option>
+            </select>
+            <button id="start-button">開始遊戲</button>
+        </div>
+
+        <div id="game-area" class="game-area" style="display: none;">
+            <p id="game-info"></p>
+
+            <div id="duo-setup" class="duo-setup" style="display: none;">
+                <p>出題者請輸入你的答案：</p>
+                <input type="text" id="duo-answer-input">
+                <button id="duo-answer-submit">確認答案</button>
+                <p id="duo-message" class="error-message"></p>
+            </div>
+
+            <div id="main-game-play" class="main-game-play" style="display: none;">
+                <p>請猜一個 <span id="current-num-length"></span> 位數，數字不重複</p>
+                
+                <div id="number-pad" class="number-pad">
+                    </div>
+
+                <div class="input-area">
+                    <input type="text" id="guess-input">
+                    <button id="guess-button">猜！</button>
+                </div>
+                <div id="message-area" class="message-area"></div>
+                <div id="history-area" class="history-area">
+                    <h2>猜測歷史 (<span id="guess-count">0</span> / 50)</h2>
+                    <ul id="guess-list"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
